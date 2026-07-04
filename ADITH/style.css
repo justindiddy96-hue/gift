@@ -1,0 +1,516 @@
+@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,600;0,700;1,600&family=Quicksand:wght@400;500;600;700&family=Caveat:wght@600;700&display=swap');
+
+:root{
+  --pink-bg: #ffe1ec;
+  --pink-bg-2: #ffd0e0;
+  --pink-deep: #ff8fb3;
+  --brown: #8a5a3b;
+  --brown-dark: #6e4429;
+  --cream: #fff8f2;
+  --text-dark: #5c3a2e;
+  --rose-red: #d94f6b;
+  --paper: #fbf1de;
+}
+
+*{margin:0;padding:0;box-sizing:border-box; -webkit-tap-highlight-color: transparent;}
+
+html,body{
+  height:100%;
+  width:100%;
+  overflow-x:hidden;
+}
+
+body{
+  font-family:'Quicksand', sans-serif;
+  background:var(--pink-bg);
+  color:var(--text-dark);
+  min-height:100vh;
+  position:relative;
+}
+
+.page{
+  display:none;
+  min-height:100vh;
+  width:100%;
+  position:relative;
+  flex-direction:column;
+  align-items:center;
+  justify-content:center;
+  padding:32px 20px 48px;
+  overflow:hidden;
+}
+.page.active{ display:flex; }
+
+.page-inner{
+  position:relative;
+  z-index:2;
+  width:100%;
+  max-width:420px;
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  text-align:center;
+  gap:22px;
+}
+
+/* ---------- Buttons ---------- */
+.btn{
+  font-family:'Quicksand', sans-serif;
+  font-weight:700;
+  font-size:16px;
+  letter-spacing:0.3px;
+  padding:14px 30px;
+  border:none;
+  border-radius:999px;
+  cursor:pointer;
+  transition: transform .15s ease, box-shadow .15s ease;
+  -webkit-tap-highlight-color: transparent;
+}
+.btn:active{ transform: scale(0.95); }
+
+.btn-brown{
+  background: linear-gradient(180deg, #a3703f, var(--brown-dark));
+  color: var(--cream);
+  box-shadow: 0 8px 20px rgba(110, 68, 41, 0.35);
+}
+.btn-brown:hover{ box-shadow: 0 10px 24px rgba(110, 68, 41, 0.45); }
+
+/* ================= PAGE 1 ================= */
+#page1{ background: radial-gradient(circle at 50% 20%, var(--pink-bg-2), var(--pink-bg) 70%); }
+
+.floating-flowers{
+  position:absolute; inset:0;
+  pointer-events:none;
+  z-index:1;
+}
+.ff{
+  position:absolute;
+  font-size: 28px;
+  opacity:0.55;
+  animation: drift 9s ease-in-out infinite;
+}
+.ff:nth-child(1){ top:6%; left:8%; animation-delay:0s; font-size:34px;}
+.ff:nth-child(2){ top:14%; left:75%; animation-delay:1.2s; font-size:26px;}
+.ff:nth-child(3){ top:30%; left:20%; animation-delay:2.4s; font-size:22px;}
+.ff:nth-child(4){ top:42%; left:65%; animation-delay:0.6s; font-size:30px;}
+.ff:nth-child(5){ top:60%; left:10%; animation-delay:3s; font-size:26px;}
+.ff:nth-child(6){ top:70%; left:80%; animation-delay:1.8s; font-size:32px;}
+.ff:nth-child(7){ top:85%; left:30%; animation-delay:2.6s; font-size:24px;}
+.ff:nth-child(8){ top:80%; left:55%; animation-delay:0.9s; font-size:28px;}
+
+@keyframes drift{
+  0%,100%{ transform: translateY(0) rotate(0deg); }
+  50%{ transform: translateY(-18px) rotate(8deg); }
+}
+
+.title-text{
+  font-family:'Playfair Display', serif;
+  font-style:italic;
+  font-weight:700;
+  font-size: clamp(28px, 8vw, 38px);
+  line-height:1.35;
+  color: var(--brown-dark);
+  text-shadow: 0 2px 0 rgba(255,255,255,0.5);
+}
+.wave{ display:inline-block; animation: wiggle 2s ease-in-out infinite; }
+@keyframes wiggle{
+  0%,100%{ transform: rotate(0deg); }
+  25%{ transform: rotate(-10deg); }
+  75%{ transform: rotate(10deg); }
+}
+
+.credit{
+  position:absolute;
+  bottom:18px;
+  left:0; right:0;
+  text-align:center;
+  font-size:12px;
+  color: var(--brown);
+  opacity:0.75;
+  z-index:2;
+  font-style:italic;
+}
+
+/* ================= PAGE 2 : Bouquet ================= */
+#page2{ background: linear-gradient(180deg, var(--pink-bg) 0%, #ffeef5 100%); }
+
+.msg-text{
+  font-family:'Playfair Display', serif;
+  font-weight:600;
+  font-size: clamp(19px, 5.5vw, 23px);
+  line-height:1.5;
+  color: var(--brown-dark);
+}
+.small-title{ font-size: clamp(18px, 5vw, 21px); }
+.name-highlight{ color: var(--rose-red); font-style:italic; }
+.rose{ display:inline-block; animation: pulse 1.6s ease-in-out infinite; }
+@keyframes pulse{
+  0%,100%{ transform: scale(1); }
+  50%{ transform: scale(1.25); }
+}
+
+.bouquet-wrap{
+  position:relative;
+  width: 260px;
+  height: 220px;
+  margin: 6px auto 0;
+}
+.bouquet-stems{
+  position:absolute;
+  bottom:0; left:0;
+  width:100%; height:65%;
+}
+.wrap-paper{
+  position:absolute;
+  bottom:-6px; left:50%;
+  transform: translateX(-50%);
+  font-size: 46px;
+}
+.bouquet-flowers{
+  position:absolute;
+  top:0; left:0; width:100%; height:100%;
+}
+.flower-anim{
+  position:absolute;
+  font-size: 46px;
+  animation: sway 3.4s ease-in-out infinite;
+  filter: drop-shadow(0 4px 6px rgba(0,0,0,0.12));
+}
+.f1{ top:52%; left:8%; font-size:38px; animation-delay:0s; }
+.f2{ top:38%; left:30%; font-size:42px; animation-delay:0.4s; }
+.f3{ top:22%; left:52%; font-size:46px; animation-delay:0.8s; }
+.f4{ top:38%; left:70%; font-size:42px; animation-delay:1.2s; }
+.f5{ top:55%; left:88%; font-size:38px; animation-delay:1.6s; transform: translateX(-100%);}
+
+@keyframes sway{
+  0%,100%{ transform: rotate(-6deg) translateY(0); }
+  50%{ transform: rotate(6deg) translateY(-6px); }
+}
+.f5{ animation-name: sway5; }
+@keyframes sway5{
+  0%,100%{ transform: translateX(-100%) rotate(-6deg) translateY(0); }
+  50%{ transform: translateX(-100%) rotate(6deg) translateY(-6px); }
+}
+
+.named-flowers{
+  display:flex;
+  flex-direction:column;
+  gap:10px;
+  width:100%;
+  margin-top:4px;
+}
+.named-flower{
+  display:flex;
+  align-items:center;
+  gap:12px;
+  background: rgba(255,255,255,0.55);
+  border: 1px solid rgba(216, 132, 156, 0.35);
+  border-radius: 14px;
+  padding:10px 16px;
+  text-align:left;
+}
+.nf-emoji{ font-size:24px; }
+.nf-name{
+  font-family:'Playfair Display', serif;
+  font-weight:600;
+  font-style:italic;
+  color: var(--brown-dark);
+  font-size:15px;
+}
+
+/* ================= PAGE 3 : Song ================= */
+#page3{ background: linear-gradient(180deg, #ffeef5 0%, var(--pink-bg) 100%); }
+
+.jersey-frame{
+  width: 100%;
+  max-width: 100%;
+  height: 100vh;
+  border-radius: 20px;
+  overflow:hidden;
+  background: var(--cream);
+  border: 6px solid #fff;
+  box-shadow: 0 12px 30px rgba(138, 90, 59, 0.25);
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  position:relative;
+}
+.jersey-frame img{
+  width:100%; height:100%;
+  object-fit:cover;
+  display:block;
+}
+.jersey-frame .overlay-btn{
+  position:absolute;
+  left:50%;
+  bottom: 18px;
+  transform: translateX(-50%);
+  z-index: 2;
+  padding: 12px 26px;
+  border-radius: 999px;
+  opacity: 0.95;
+}
+.page3-inner{
+  gap: 18px;
+}
+.img-fallback{
+  position:absolute;
+  inset:0;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  text-align:center;
+  font-size:13px;
+  color: var(--brown);
+  padding:16px;
+  background: repeating-linear-gradient(45deg, #fff3e8, #fff3e8 10px, #ffe9d6 10px, #ffe9d6 20px);
+}
+.jersey-frame img[src=""]{ display:none; }
+
+.player-card{
+  width:100%;
+  background: rgba(255,255,255,0.6);
+  border-radius: 18px;
+  padding:18px;
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  gap:14px;
+  border: 1px solid rgba(216,132,156,0.35);
+}
+.audio-note{
+  font-family:'Quicksand', sans-serif;
+  font-weight:700;
+  font-size:15px;
+  color: var(--brown-dark);
+}
+
+.music-bars{
+  display:flex;
+  align-items:flex-end;
+  gap:5px;
+  height:28px;
+}
+.music-bars span{
+  width:5px;
+  height:6px;
+  background: var(--rose-red);
+  border-radius:3px;
+  animation: none;
+}
+.music-bars.playing span{ animation: bar 1s ease-in-out infinite; }
+.music-bars span:nth-child(1){ animation-delay: 0s; }
+.music-bars span:nth-child(2){ animation-delay: 0.15s; }
+.music-bars span:nth-child(3){ animation-delay: 0.3s; }
+.music-bars span:nth-child(4){ animation-delay: 0.45s; }
+.music-bars span:nth-child(5){ animation-delay: 0.6s; }
+@keyframes bar{
+  0%,100%{ height:6px; }
+  50%{ height:26px; }
+}
+
+/* ================= PAGE 4 : Puzzle ================= */
+#page4{ background: linear-gradient(180deg, var(--pink-bg) 0%, #ffe0ea 100%); }
+
+.puzzle-board{
+  width: min(300px, 84vw);
+  height: min(300px, 84vw);
+  display:grid;
+  grid-template-columns: repeat(3, 1fr);
+  grid-template-rows: repeat(3, 1fr);
+  gap:4px;
+  background: var(--brown-dark);
+  padding:4px;
+  border-radius: 14px;
+  box-shadow: 0 12px 30px rgba(138,90,59,0.3);
+}
+.piece{
+  background-size: 300% 300%;
+  background-repeat:no-repeat;
+  border-radius:4px;
+  cursor:pointer;
+  transition: outline .15s ease, transform .1s ease;
+  outline: 2px solid transparent;
+}
+.piece.selected{
+  outline: 3px solid var(--rose-red);
+  transform: scale(0.96);
+}
+.piece.correct-flash{
+  animation: flashGreen .5s ease;
+}
+@keyframes flashGreen{
+  0%{ box-shadow: inset 0 0 0 3px #7cd992; }
+  100%{ box-shadow: inset 0 0 0 3px transparent; }
+}
+
+.puzzle-hint{
+  margin-top:16px;
+  font-size:14px;
+  color: var(--brown);
+  font-style:italic;
+}
+
+/* ================= PAGE 5 : Love Letter ================= */
+#page5{
+  background: radial-gradient(circle at 50% 0%, #ffd7e2, #ffc2d6 60%, #ffb0cb 100%);
+  padding-top: 40px;
+}
+
+.hearts-rise{
+  position:absolute; inset:0;
+  pointer-events:none;
+  z-index:3;
+  overflow:hidden;
+}
+.heart-particle{
+  position:absolute;
+  bottom:-40px;
+  font-size: 20px;
+  color: var(--rose-red);
+  opacity:0.8;
+  animation: rise linear forwards;
+}
+@keyframes rise{
+  0%{ transform: translateY(0) translateX(0) rotate(0deg); opacity:0.9; }
+  100%{ transform: translateY(-115vh) translateX(var(--drift, 20px)) rotate(360deg); opacity:0; }
+}
+
+.letter-inner{ max-width: 400px; z-index:1; }
+.letter-prompt{
+  max-width: 420px;
+  z-index: 2;
+  text-align: center;
+}
+.letter-launch-card{
+  background: rgba(255,255,255,0.9);
+  border-radius: 20px;
+  padding: 28px 22px;
+  box-shadow: 0 18px 40px rgba(110,68,41,0.22);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 18px;
+}
+.letter-launch-card p{
+  color: var(--brown-dark);
+  font-size: 17px;
+  line-height: 1.6;
+  margin: 0;
+}
+.letter-puzzle-image{
+  width: 100%;
+  max-width: 360px;
+  border-radius: 18px;
+  border: 5px solid rgba(255,255,255,0.8);
+  box-shadow: 0 16px 40px rgba(110,68,41,0.15);
+  object-fit: cover;
+}
+.hidden{ display:none !important; }
+.floating-image{
+  position:absolute;
+  bottom:-28px;
+  opacity:1;
+  animation: rise linear forwards;
+  width: 28px;
+  height: 28px;
+  object-fit: cover;
+  border-radius: 50%;
+  box-shadow: 0 10px 24px rgba(0,0,0,0.16);
+  z-index: 2;
+}
+.heart-particle{
+  position:absolute;
+  bottom:-20px;
+  width: 26px;
+  height: 26px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 14px;
+  background: rgba(255, 255, 255, 0.9);
+  color: var(--rose-red);
+  border-radius: 50%;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.12);
+  opacity: 0.95;
+  animation: rise linear forwards;
+}
+.letter-paper{
+  background: var(--paper);
+  background-image:
+    linear-gradient(var(--paper), var(--paper)),
+    repeating-linear-gradient(0deg, transparent, transparent 27px, rgba(138,90,59,0.08) 28px);
+  border-radius: 6px;
+  padding: 28px 22px;
+  box-shadow: 0 18px 40px rgba(110,68,41,0.35), 0 0 0 1px rgba(138,90,59,0.15);
+  position:relative;
+  transform: rotate(-0.6deg);
+}
+.letter-paper::before{
+  content:"";
+  position:absolute;
+  top:-10px; left:50%;
+  transform: translateX(-50%) rotate(-3deg);
+  width:70px; height:26px;
+  background: rgba(217, 79, 107, 0.25);
+  border: 1px solid rgba(217,79,107,0.4);
+}
+
+.letter-text{
+  font-family: 'Caveat', cursive;
+  font-size: 21px;
+  line-height:1.65;
+  color: var(--text-dark);
+  text-align:left;
+}
+.letter-sign{
+  font-family:'Caveat', cursive;
+  font-size:24px;
+  text-align:right;
+  margin-top:18px;
+  color: var(--brown-dark);
+}
+
+/* ================= Reveal message overlay (puzzle solved) ================= */
+.reveal-overlay{
+  position:fixed; inset:0;
+  background: rgba(92, 58, 46, 0.55);
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  z-index:50;
+  opacity:0;
+  pointer-events:none;
+  transition: opacity .4s ease;
+  padding: 24px;
+}
+.reveal-overlay.show{ opacity:1; pointer-events:all; }
+.reveal-card{
+  background: var(--cream);
+  border-radius:18px;
+  padding:26px 22px;
+  max-width:340px;
+  text-align:center;
+  box-shadow: 0 20px 50px rgba(0,0,0,0.35);
+  transform: scale(0.85);
+  transition: transform .4s ease;
+}
+.reveal-overlay.show .reveal-card{ transform: scale(1); }
+.reveal-card p{
+  font-family:'Playfair Display', serif;
+  font-style:italic;
+  color: var(--brown-dark);
+  font-size:17px;
+  margin-bottom:18px;
+}
+
+/* ---------- Reduced motion ---------- */
+@media (prefers-reduced-motion: reduce){
+  *{ animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; }
+}
+
+/* ---------- Small phones ---------- */
+@media (max-width: 340px){
+  .jersey-frame{ width:200px; height:200px; }
+  .bouquet-wrap{ width:220px; height:190px; }
+}

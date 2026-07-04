@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+<title>For Shravani 🌸</title>
+<link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+<!-- ================= PAGE 1 : WELCOME ================= -->
+<section id="page1" class="page active">
+  <div class="floating-flowers" aria-hidden="true">
+    <span class="ff">🌸</span><span class="ff">🌷</span><span class="ff">🌼</span>
+    <span class="ff">🌺</span><span class="ff">🌻</span><span class="ff">🌸</span>
+    <span class="ff">🌷</span><span class="ff">🌼</span>
+  </div>
+
+  <div class="page-inner">
+    <h1 class="title-text">Hey Shravani,<br>here's a present<br>from my side <span class="wave">🎁</span></h1>
+    <button class="btn btn-brown" id="toPage2">Open it 🌷</button>
+  </div>
+
+  <p class="credit">Build by Adith with lots of affection</p>
+</section>
+
+<!-- ================= PAGE 2 : BOUQUET ================= -->
+<section id="page2" class="page">
+  <div class="page-inner">
+    <h2 class="msg-text">Every flower in here is a reason<br>I'm grateful for you, <span class="name-highlight">Shravani</span>. <span class="rose">🌹</span></h2>
+
+    <div class="bouquet-wrap">
+      <svg class="bouquet-stems" viewBox="0 0 300 120" aria-hidden="true">
+        <path d="M150 120 C 140 90, 90 70, 60 40" stroke="#3f7d4f" stroke-width="4" fill="none"/>
+        <path d="M150 120 C 145 85, 120 60, 100 30" stroke="#3f7d4f" stroke-width="4" fill="none"/>
+        <path d="M150 120 C 150 80, 150 50, 150 15" stroke="#3f7d4f" stroke-width="4" fill="none"/>
+        <path d="M150 120 C 155 85, 180 60, 200 30" stroke="#3f7d4f" stroke-width="4" fill="none"/>
+        <path d="M150 120 C 160 90, 210 70, 240 40" stroke="#3f7d4f" stroke-width="4" fill="none"/>
+      </svg>
+
+      <div class="bouquet-flowers">
+        <div class="flower-anim f1">🌸</div>
+        <div class="flower-anim f2">🌷</div>
+        <div class="flower-anim f3">🌼</div>
+        <div class="flower-anim f4">🌺</div>
+        <div class="flower-anim f5">🌻</div>
+      </div>
+      <div class="wrap-paper">🎀</div>
+    </div>
+
+    <div class="named-flowers">
+      <div class="named-flower">
+        <span class="nf-emoji">🌸</span>
+        <span class="nf-name">Your Smile</span>
+      </div>
+      <div class="named-flower">
+        <span class="nf-emoji">🌷</span>
+        <span class="nf-name">Your Kindness</span>
+      </div>
+      <div class="named-flower">
+        <span class="nf-emoji">🌼</span>
+        <span class="nf-name">Your Laugh</span>
+      </div>
+      <div class="named-flower">
+        <span class="nf-emoji">🌺</span>
+        <span class="nf-name">Your Care</span>
+      </div>
+      <div class="named-flower">
+        <span class="nf-emoji">🌻</span>
+        <span class="nf-name">Just You, Being You</span>
+      </div>
+    </div>
+
+    <button class="btn btn-brown" id="toPage3">Proceed 🌷</button>
+  </div>
+</section>
+
+<!-- ================= PAGE 3 : SONG + IMAGE ================= -->
+<section id="page3" class="page">
+  <div class="page-inner page3-inner">
+    <div class="jersey-frame">
+      <img src="jersey.png" alt="Jersey" id="jerseyImg" />
+      <div class="img-fallback" id="jerseyFallback">
+        Put <b>jersey.png</b> in this folder<br>to show it here 🖼️
+      </div>
+      <button class="btn btn-brown overlay-btn" id="toPage4">Solve a puzzle 🧩</button>
+    </div>
+    <audio id="bgAudio" src="music.mp3" loop></audio>
+  </div>
+</section>
+
+<!-- ================= PAGE 4 : PUZZLE ================= -->
+<section id="page4" class="page">
+  <div class="page-inner">
+    <h2 class="msg-text small-title" id="puzzleTitle">Solve the puzzle to reveal a message 🧩</h2>
+
+    <div class="puzzle-board" id="puzzleBoard"></div>
+    <p class="puzzle-hint" id="puzzleHint">Tap two pieces to swap them</p>
+  </div>
+</section>
+
+<!-- ================= PAGE 5 : LOVE LETTER ================= -->
+<section id="page5" class="page">
+  <div class="hearts-rise" id="heartsRise" aria-hidden="true"></div>
+
+  <div class="page-inner letter-prompt">
+    <div class="letter-launch-card">
+      <p>Great job! Your puzzle is solved. Tap the button below to read the letter.</p>
+      <button class="btn btn-brown" id="readLetterBtn">Read the letter 💌</button>
+      <img src="puzzle.png" alt="Puzzle preview" class="letter-puzzle-image" />
+    </div>
+  </div>
+
+  <div class="page-inner letter-inner hidden">
+    <div class="letter-paper">
+      <p class="letter-text">
+        Hey, I wanted to confess something to you. June 28, 2025, was the first day I saw you,
+        and from then on, I developed feelings for you. My days used to feel incomplete until I
+        saw you; your presence alone was enough to make my day. The feeling I had when I finally
+        started talking with you on September 2, 2025, was something I could never explain—I felt
+        so happy and complete.
+        <br><br>
+        Now, almost a year has passed. Today, after gathering enough courage, I want to tell you
+        that I truly love you. I can never fully express how I feel for you; it's all love from
+        the bottom of my heart. All I want is a chance to be in a serious and a complete
+        relationship with you forever. Trust me when I say this: I would never disappoint you.
+        Never! I would do anything for you, and when I say this, I mean it. I hope you can see how
+        genuine my feelings are.
+        <br><br>
+        <strong>ONCE AGAIN A VERY VERY HAPPY BIRTHDAY!! :)</strong>
+      </p>
+      <p class="letter-sign">— By Adith</p>
+    </div>
+  </div>
+</section>
+
+<script src="script.js"></script>
+</body>
+</html>
